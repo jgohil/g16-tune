@@ -1,6 +1,6 @@
 {
   "name": "G16 2024 (GU605) - quiet at the desk, strong in games",
-  "description": "Measured on a GU605MY (Core Ultra 9 185H + RTX 4090 Laptop) in Ultimate GPU mode. Fans stay at their floor until the CPU is genuinely hot, ramp to full under sustained load, and the CPU runs a lower sustained power limit that keeps it OFF its 96C throttle point. Turbo is the plugged-in mode; Silent is used when the screen is off.",
+  "description": "Measured on a GU605MY (Core Ultra 9 185H + RTX 4090 Laptop) in Ultimate GPU mode. The curves ask for 0% until the CPU is genuinely hot, ramp to full under sustained load, and the CPU runs a lower sustained power limit that keeps it OFF its 96C throttle point. Turbo is the plugged-in mode; Silent is used when the screen is off.",
   "settings": {
     "performance_1": 1,
     "performance_0": 0,
@@ -20,7 +20,7 @@
     "performance_1": "Plugged in: Turbo (1). The firmware preset with the highest limits; the curves below make it quiet anyway.",
     "performance_0": "On battery: Balanced (0) instead of Turbo.",
     "auto_apply_1": "Actually apply the Turbo fan curve (G-Helper saves curves but ignores them unless this is on).",
-    "fan_profile_cpu_1": "0% until 70C (the fan sits at its ~2000 rpm floor), 20% at 74C, 100% at 96C. Flat enough that short bursts don't ramp.",
+    "fan_profile_cpu_1": "0% until 70C, 20% at 74C, 100% at 96C. In Ultimate the CPU idles close enough to 70C that this still cycles the fan between about 2000 and 3000 rpm at the desk. Starting the ramp higher should be quieter there; I have not tested that properly yet.",
     "fan_profile_gpu_1": "0% until 60C so the GPU fan is OFF at the desk, 25% at 64C, 100% at 90C.",
     "auto_apply_2": "Apply the Silent curve when you pick Silent in G-Helper. The screen-off task does not load it: with a custom curve loaded, the GU605 can run its fans for as long as the screen is off.",
     "fan_profile_cpu_2": "Silent CPU: same shape, gentler, capped at 60%.",
@@ -33,7 +33,7 @@
   },
   "notes": [
     "Any non-zero point in a fan curve spins that fan at its minimum (~2000 rpm). Only a true 0 stops it.",
-    "The CPU fan will not stop while the CPU is warm no matter what the curve says; in Ultimate GPU mode the CPU idles at 64-75C, so expect ~2000 rpm at the desk.",
+    "The fans slow down gradually, about 50 to 80 rpm a second, so after a burst they can take most of a minute to stop.",
     "G-Helper re-applies this profile on every screen-on and at startup, and logs it in %APPDATA%\\GHelper\\log.txt.",
     "After a thermal repaste, re-test PL1 at 80 W: a cooler heatsink may let it run there without throttling."
   ]

@@ -23,10 +23,11 @@ function Start-G16Log {
 }
 
 function Test-G16FanFloor {
-    <# Answers "can the fans actually stop?" by writing a curve of 0% up to 98C for 60 seconds.
-       On the G16 2024 the GPU fan stops; the CPU fan keeps a ~2000 rpm floor while the CPU is warm.
+    <# Answers "can the fans actually stop?" by writing a curve of 0% up to 98C for two minutes.
+       On the G16 2024 both fans stopped at idle. The fan slows gradually (about 50 to 80 rpm a second),
+       so a fan that starts near 3000 rpm can need most of a minute to reach 0; hence two minutes, not one.
        Afterwards the firmware preset is reloaded and G-Helper's own curve is re-applied if it has one. #>
-    param([int]$Seconds = 60)
+    param([int]$Seconds = 120)
     $zero = '1E-28-32-3C-46-50-5A-62-00-00-00-00-00-00-00-64'
     Write-Host "Writing a 0%-until-98C curve to both fans for $Seconds s..." -ForegroundColor Yellow
     [void](Set-G16FanCurve -Fan cpu -Hex $zero); [void](Set-G16FanCurve -Fan gpu -Hex $zero)
@@ -39,7 +40,7 @@ function Test-G16FanFloor {
         }
     } finally { Restore-G16FanCurves }   # also runs on Ctrl-C, so the zero curve never outlives the test
     Write-Host ''
-    Write-Host ("CPU fan lowest: {0} rpm -> {1}" -f $min.Cpu, $(if ($min.Cpu -eq 0) { 'it CAN stop' } else { 'firmware keeps a floor; 0% in a curve will not silence it at this temperature' }))
+    Write-Host ("CPU fan lowest: {0} rpm -> {1}" -f $min.Cpu, $(if ($min.Cpu -eq 0) { 'it CAN stop' } else { 'did not stop in this window; if it was still slowing down at the end, run it again with -Seconds 180' }))
     Write-Host ("GPU fan lowest: {0} rpm -> {1}" -f $min.Gpu, $(if ($min.Gpu -eq 0) { 'it CAN stop' } else { 'did not stop in this window' }))
 }
 
